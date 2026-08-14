@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+data/prithvi.db
+data/snapshots/*
+!data/snapshots/.gitkeep
+models/*.pt
+.pytest_cache/
+*.log

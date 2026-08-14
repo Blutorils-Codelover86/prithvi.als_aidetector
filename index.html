@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prithvi — Smart Clean Campus</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-icon">🌿</div>
+          <div>
+            <h1>Prithvi</h1>
+            <p>Smart Clean Campus AI</p>
+          </div>
+        </div>
+        <nav>
+          <button class="nav-btn active" data-section="overview">
+            Overview
+          </button>
+          <button class="nav-btn" data-section="live">Live Detection</button>
+          <button class="nav-btn" data-section="events">
+            Detection Events
+          </button>
+          <button class="nav-btn" data-section="analytics">Analytics</button>
+          <button class="nav-btn" data-section="settings">Settings</button>
+        </nav>
+        <div class="sidebar-footer">
+          <span class="badge prototype"
+            >Prototype — COCO Generic Detection</span
+          >
+        </div>
+      </aside>
+
+      <main class="content">
+        <header class="topbar">
+          <div>
+            <h2 id="page-title">Overview</h2>
+            <p id="page-subtitle">
+              Real-time AI litter monitoring for campus sustainability
+            </p>
+          </div>
+          <div class="topbar-status">
+            <span id="system-pill" class="pill">System: ...</span>
+            <span id="zone-pill" class="pill accent">Zone: ...</span>
+          </div>
+        </header>
+
+        <!-- Overview -->
+        <section id="section-overview" class="section active">
+          <div class="grid cards-4">
+            <div class="card stat-card">
+              <span class="label">Camera Status</span>
+              <span id="stat-camera" class="value status-dot">—</span>
+            </div>
+            <div class="card stat-card">
+              <span class="label">AI Status</span>
+              <span id="stat-ai" class="value status-dot">—</span>
+            </div>
+            <div class="card stat-card">
+              <span class="label">Litter Visible Now</span>
+              <span id="stat-visible" class="value">0</span>
+            </div>
+            <div class="card stat-card">
+              <span class="label">Today's Detections</span>
+              <span id="stat-today" class="value">0</span>
+            </div>
+          </div>
+          <div class="grid cards-3">
+            <div class="card">
+              <h3>This Week</h3>
+              <p id="stat-week" class="big-number">0</p>
+              <span class="muted">confirmed litter events</span>
+            </div>
+            <div class="card">
+              <h3>Most Common Type</h3>
+              <p id="stat-common" class="big-number">—</p>
+              <span class="muted">top litter category</span>
+            </div>
+            <div class="card">
+              <h3>Performance</h3>
+              <p class="perf-line">
+                <span>FPS</span> <strong id="stat-fps">0</strong>
+              </p>
+              <p class="perf-line">
+                <span>Inference</span> <strong id="stat-inference">0 ms</strong>
+              </p>
+            </div>
+          </div>
+          <div class="card alert-card" id="error-banner" hidden>
+            <strong>System notice:</strong> <span id="error-text"></span>
+          </div>
+        </section>
+
+        <!-- Live -->
+        <section id="section-live" class="section">
+          <div class="card live-card">
+            <div class="live-header">
+              <h3>Live AI Detection Stream</h3>
+              <div class="live-meta">
+                <span id="live-fps">FPS: —</span>
+                <span id="live-inference">Inference: —</span>
+                <span id="live-count">Litter: —</span>
+              </div>
+            </div>
+            <div class="video-wrap">
+              <img
+                id="video-stream"
+                src="/video_feed"
+                alt="Live detection stream"
+              />
+            </div>
+            <p class="muted note">
+              Server-side YOLO inference with bounding boxes. Green boxes =
+              litter-related objects (prototype mapping).
+            </p>
+          </div>
+        </section>
+
+        <!-- Events -->
+        <section id="section-events" class="section">
+          <div class="card">
+            <div class="table-header">
+              <h3>Detection Events</h3>
+              <button id="refresh-events" class="btn secondary">Refresh</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Zone</th>
+                    <th>Object</th>
+                    <th>Confidence</th>
+                    <th>Snapshot</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="events-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Analytics -->
+        <section id="section-analytics" class="section">
+          <div class="grid cards-2">
+            <div class="card chart-card">
+              <h3>Detections by Day</h3>
+              <div id="chart-day" class="bar-chart"></div>
+            </div>
+            <div class="card chart-card">
+              <h3>Detections by Litter Type</h3>
+              <div id="chart-type" class="bar-chart"></div>
+            </div>
+          </div>
+          <div class="grid cards-2">
+            <div class="card chart-card">
+              <h3>Detections by Zone</h3>
+              <div id="chart-zone" class="bar-chart"></div>
+            </div>
+            <div class="card chart-card">
+              <h3>Busiest Periods (Hour)</h3>
+              <div id="chart-hour" class="bar-chart"></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Total Detected Objects</h3>
+            <p id="analytics-total" class="big-number">0</p>
+          </div>
+        </section>
+
+        <!-- Settings -->
+        <section id="section-settings" class="section">
+          <div class="card">
+            <h3>Configuration</h3>
+            <form id="settings-form" class="form-grid">
+              <label
+                >Camera Index
+                <input type="number" name="camera_index" min="0" max="10" />
+              </label>
+              <label
+                >Zone
+                <select name="zone_name" id="zone-select"></select>
+              </label>
+              <label
+                >Confidence Threshold
+                <input
+                  type="number"
+                  name="confidence_threshold"
+                  min="0.05"
+                  max="0.99"
+                  step="0.01"
+                />
+              </label>
+              <label
+                >Min Consecutive Frames
+                <input
+                  type="number"
+                  name="min_consecutive_frames"
+                  min="1"
+                  max="30"
+                />
+              </label>
+              <label
+                >Event Cooldown (seconds)
+                <input
+                  type="number"
+                  name="event_cooldown_seconds"
+                  min="1"
+                  max="300"
+                  step="1"
+                />
+              </label>
+              <label
+                >Process Every N Frames
+                <input
+                  type="number"
+                  name="process_every_n_frames"
+                  min="1"
+                  max="10"
+                />
+              </label>
+              <label
+                >Model Path
+                <input type="text" name="model_path" />
+              </label>
+              <label
+                >Inference Size
+                <input
+                  type="number"
+                  name="inference_size"
+                  min="320"
+                  max="1280"
+                  step="32"
+                />
+              </label>
+              <div class="form-actions">
+                <button type="submit" class="btn primary">Save Settings</button>
+                <span id="settings-msg" class="muted"></span>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
